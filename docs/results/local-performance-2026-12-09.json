@@ -1,0 +1,148 @@
+{
+  "benchmark": "atlas-local-performance.v1",
+  "environment": {
+    "database": "in-memory SQLite test fallback",
+    "model": null,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "provider": "deterministic",
+    "python": "3.12.10",
+    "reported_host_hardware": "Apple M4, 8-core GPU, 16 GB unified memory",
+    "transport": "FastAPI TestClient; no Kafka"
+  },
+  "limitations": [
+    "SQLite/TestClient does not measure PostgreSQL, Kafka, network or production throughput.",
+    "RSS is whole-process peak and includes Python/model libraries; it is not per-service memory.",
+    "No Ollama server/model was used. Human approval latency is excluded.",
+    "Synthetic simulator inputs are repeatable workload, not production representativeness."
+  ],
+  "measured_at": "2026-12-09T12:08:03.763448+00:00",
+  "repetitions": 3,
+  "runs": [
+    {
+      "api_batch_latency_seconds": {
+        "median": 0.032668,
+        "p95": 0.040408
+      },
+      "api_batches": 7,
+      "api_events_per_second": 2922.573,
+      "api_ingestion_seconds": 0.215906,
+      "api_process_startup": {
+        "reason": "PermissionError",
+        "status": "unavailable"
+      },
+      "app_factory_setup_seconds": 7.9e-05,
+      "consumer_processing_per_event_seconds": {
+        "median": 0.000856,
+        "p95": 0.001021,
+        "total": 0.541975
+      },
+      "detection_delay_seconds": 30.0,
+      "end_to_end_local_seconds": 0.915269,
+      "event_count": 631,
+      "investigation_seconds": 0.083434,
+      "investigation_state": "COMPLETED",
+      "python_process_peak_rss_bytes": 107888640,
+      "retrieval_seconds": {
+        "hit_counts": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "median": 0.000825,
+        "p95": 0.001632
+      },
+      "runbook_indexing_seconds": 0.008715,
+      "runbook_read_failures": 0,
+      "scenario_id": "deployment-regression-inventory",
+      "simulated_execution_seconds": 0.015218,
+      "verification_outcome": "RECOVERED",
+      "verification_seconds": 0.003192
+    },
+    {
+      "api_batch_latency_seconds": {
+        "median": 0.032241,
+        "p95": 0.047158
+      },
+      "api_batches": 7,
+      "api_events_per_second": 2791.652,
+      "api_ingestion_seconds": 0.226031,
+      "api_process_startup": {
+        "reason": "PermissionError",
+        "status": "unavailable"
+      },
+      "app_factory_setup_seconds": 8.8e-05,
+      "consumer_processing_per_event_seconds": {
+        "median": 0.00084,
+        "p95": 0.000943,
+        "total": 0.530333
+      },
+      "detection_delay_seconds": 30.0,
+      "end_to_end_local_seconds": 0.865987,
+      "event_count": 631,
+      "investigation_seconds": 0.058681,
+      "investigation_state": "COMPLETED",
+      "python_process_peak_rss_bytes": 113229824,
+      "retrieval_seconds": {
+        "hit_counts": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "median": 0.000802,
+        "p95": 0.001509
+      },
+      "runbook_indexing_seconds": 0.007586,
+      "runbook_read_failures": 0,
+      "scenario_id": "deployment-regression-inventory",
+      "simulated_execution_seconds": 0.013249,
+      "verification_outcome": "RECOVERED",
+      "verification_seconds": 0.002814
+    },
+    {
+      "api_batch_latency_seconds": {
+        "median": 0.032945,
+        "p95": 0.039844
+      },
+      "api_batches": 7,
+      "api_events_per_second": 2914.209,
+      "api_ingestion_seconds": 0.216525,
+      "api_process_startup": {
+        "reason": "PermissionError",
+        "status": "unavailable"
+      },
+      "app_factory_setup_seconds": 9.2e-05,
+      "consumer_processing_per_event_seconds": {
+        "median": 0.00087,
+        "p95": 0.001109,
+        "total": 0.567229
+      },
+      "detection_delay_seconds": 30.0,
+      "end_to_end_local_seconds": 0.933711,
+      "event_count": 631,
+      "investigation_seconds": 0.075793,
+      "investigation_state": "COMPLETED",
+      "python_process_peak_rss_bytes": 114917376,
+      "retrieval_seconds": {
+        "hit_counts": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "median": 0.000802,
+        "p95": 0.001461
+      },
+      "runbook_indexing_seconds": 0.007625,
+      "runbook_read_failures": 0,
+      "scenario_id": "deployment-regression-inventory",
+      "simulated_execution_seconds": 0.013555,
+      "verification_outcome": "RECOVERED",
+      "verification_seconds": 0.002869
+    }
+  ]
+}

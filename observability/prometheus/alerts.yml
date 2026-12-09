@@ -1,0 +1,51 @@
+groups:
+  - name: atlas-operational
+    rules:
+      - alert: AtlasConsumerBacklogSustained
+        expr: atlas_consumer_lag_records > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Kafka consumer lag is sustained above 100 records
+          description: Check worker health, database availability, and Kafka connectivity before replaying.
+      - alert: AtlasDeadLetterGrowth
+        expr: increase(atlas_dead_letter_events_total[10m]) > 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: New events reached the dead-letter topic
+          description: Inspect bounded error metadata and source offsets before replay.
+      - alert: AtlasApiErrorRatioHigh
+        expr: (sum(rate(atlas_http_errors_total[5m])) / clamp_min(sum(rate(atlas_http_requests_total[5m])), 0.2)) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: API 5xx ratio is above 5 percent
+          description: Check database readiness and recent API/worker logs.
+      - alert: AtlasInvestigationFailures
+        expr: increase(atlas_investigations_failed_total[10m]) >= 3
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: At least three investigations failed in ten minutes
+          description: Inspect task attempts and dependency health; failed work is persisted for retry.
+      - alert: AtlasExecutionFailures
+        expr: increase(atlas_execution_failed_total[10m]) >= 2
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Multiple simulated action executions failed
+          description: Stop further actions and reconcile durable execution receipts.
+      - alert: AtlasVerificationTimeouts
+        expr: increase(atlas_verification_timeout_total[15m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Recovery verification timed out
+          description: Confirm fresh telemetry exists; do not close the incident from an agent claim.

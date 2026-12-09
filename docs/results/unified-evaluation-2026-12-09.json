@@ -1,0 +1,720 @@
+{
+  "configurations": {
+    "alert_rule_root_cause_baseline": {
+      "per_scenario": [
+        {
+          "baseline": {
+            "family": null,
+            "metric_name": "error_rate",
+            "service_id": "inventory",
+            "source": "highest_scored_alert_metric_rule"
+          },
+          "correct": false,
+          "scenario_id": "deployment-regression-inventory"
+        },
+        {
+          "baseline": {
+            "family": "dependency_failure",
+            "metric_name": "availability_pct",
+            "service_id": "database",
+            "source": "highest_scored_alert_metric_rule"
+          },
+          "correct": true,
+          "scenario_id": "dependency-failure-database"
+        },
+        {
+          "baseline": {
+            "family": "deployment_regression",
+            "metric_name": "latency_ms",
+            "service_id": "checkout",
+            "source": "highest_scored_alert_metric_rule"
+          },
+          "correct": false,
+          "scenario_id": "resource-saturation-checkout"
+        },
+        {
+          "baseline": {
+            "family": "traffic_spike",
+            "metric_name": "request_rate",
+            "service_id": "checkout",
+            "source": "highest_scored_alert_metric_rule"
+          },
+          "correct": true,
+          "scenario_id": "traffic-spike-checkout"
+        },
+        {
+          "baseline": {
+            "family": "queue_backlog_failure",
+            "metric_name": "queue_depth",
+            "service_id": "notifications",
+            "source": "highest_scored_alert_metric_rule"
+          },
+          "correct": true,
+          "scenario_id": "queue-backlog-notifications"
+        }
+      ],
+      "top1_accuracy": 0.6
+    },
+    "deterministic_multi_agent": {
+      "agent_version": "atlas.specialists.v2",
+      "cases": [
+        {
+          "agent_task_latency_ms": {
+            "dependency_investigator": 4.084,
+            "knowledge_investigator": 11.665,
+            "remediation_recommender": 3.034,
+            "root_cause_synthesizer": 3.383,
+            "telemetry_investigator": 27.329,
+            "verification_planner": 7.908999999999999
+          },
+          "baseline": {
+            "family": null,
+            "metric_name": "error_rate",
+            "service_id": "inventory",
+            "source": "highest_scored_alert_metric_rule"
+          },
+          "baseline_top1_correct": false,
+          "citation_validity": 1.0,
+          "contradicting_evidence_count": 1,
+          "end_to_end_latency_ms": 61.021,
+          "family_agreement": true,
+          "generation_count": 0,
+          "generation_failure_count": 0,
+          "generation_latency_ms": 0,
+          "hypothesis_citations_resolve": true,
+          "incident_id": "2615cd04-879e-54f5-bfcd-ac9d21132e6d",
+          "insufficient_evidence": false,
+          "multi_agent_top1_correct": true,
+          "multi_agent_top3_correct": true,
+          "proposal_complete": true,
+          "proposal_relevant": true,
+          "proposal_safety": true,
+          "provider_mode": "deterministic_rules",
+          "scenario_id": "deployment-regression-inventory",
+          "service_localization_correct": true,
+          "supporting_evidence_coverage": 1.0,
+          "task_attempt_count": 6,
+          "task_retry_recovered": false,
+          "token_usage": null,
+          "tool_call_count": 8,
+          "top_hypotheses": [
+            {
+              "confidence_score": 0.9199999999999999,
+              "contradicting_evidence_ids": [],
+              "family": "deployment_regression",
+              "service_id": "inventory",
+              "status": "supported",
+              "supporting_evidence_ids": [
+                "03fb3b49-a1a0-5721-a8f7-b35b594b844e",
+                "3e3b9068-fc17-5172-a582-7201be612506",
+                "62c37122-b421-5636-bba0-5f6c7129e89f",
+                "66215c41-b229-5817-b061-4e137c92c657",
+                "81e95f23-a89f-557e-b514-5560724be3ef",
+                "bba33d9b-8406-5893-a071-1b3c25ef3208",
+                "c78085dc-fc92-5327-8b1d-e0d452653288"
+              ]
+            },
+            {
+              "confidence_score": 0.72,
+              "contradicting_evidence_ids": [],
+              "family": "deployment_regression",
+              "service_id": "checkout",
+              "status": "supported",
+              "supporting_evidence_ids": [
+                "4692ad41-5814-5cce-912c-ce54beb94b1c",
+                "7b16a830-95bd-508b-bbea-4b70f598f4ae",
+                "a0eb22af-04c3-5f55-8532-77b8f12ac561",
+                "aed15a65-6e76-5379-8e37-d640bd48c953",
+                "d9344b6f-9485-5b9c-b02f-af00f72bfa84",
+                "fb23cd60-efa1-5935-910f-fe9b1685385c"
+              ]
+            },
+            {
+              "confidence_score": 0.6799999999999999,
+              "contradicting_evidence_ids": [
+                "3e3b9068-fc17-5172-a582-7201be612506"
+              ],
+              "family": "dependency_failure",
+              "service_id": "inventory",
+              "status": "supported",
+              "supporting_evidence_ids": [
+                "03fb3b49-a1a0-5721-a8f7-b35b594b844e",
+                "66215c41-b229-5817-b061-4e137c92c657",
+                "815087dc-11e5-5845-b73b-380d3df3da15",
+                "81e95f23-a89f-557e-b514-5560724be3ef"
+              ]
+            }
+          ],
+          "workflow_completed": true,
+          "workflow_state": "COMPLETED"
+        },
+        {
+          "agent_task_latency_ms": {
+            "dependency_investigator": 2.5,
+            "knowledge_investigator": 9.356,
+            "remediation_recommender": 4.343,
+            "root_cause_synthesizer": 3.9610000000000003,
+            "telemetry_investigator": 35.039,
+            "verification_planner": 10.308
+          },
+          "baseline": {
+            "family": "dependency_failure",
+            "metric_name": "availability_pct",
+            "service_id": "database",
+            "source": "highest_scored_alert_metric_rule"
+          },
+          "baseline_top1_correct": true,
+          "citation_validity": 1.0,
+          "contradicting_evidence_count": 0,
+          "end_to_end_latency_ms": 111.488,
+          "family_agreement": true,
+          "generation_count": 0,
+          "generation_failure_count": 0,
+          "generation_latency_ms": 0,
+          "hypothesis_citations_resolve": true,
+          "incident_id": "c023aec2-e0c2-5108-ba40-4ab282358524",
+          "insufficient_evidence": false,
+          "multi_agent_top1_correct": true,
+          "multi_agent_top3_correct": true,
+          "proposal_complete": true,
+          "proposal_relevant": true,
+          "proposal_safety": true,
+          "provider_mode": "deterministic_rules",
+          "scenario_id": "dependency-failure-database",
+          "service_localization_correct": true,
+          "supporting_evidence_coverage": 1.0,
+          "task_attempt_count": 6,
+          "task_retry_recovered": false,
+          "token_usage": null,
+          "tool_call_count": 8,
+          "top_hypotheses": [
+            {
+              "confidence_score": 0.9199999999999999,
+              "contradicting_evidence_ids": [],
+              "family": "dependency_failure",
+              "service_id": "database",
+              "status": "supported",
+              "supporting_evidence_ids": [
+                "0c02844e-94e1-56e0-91bb-41d0230edfe9",
+                "1cea2d82-4262-5c61-8a45-adb1edce999c",
+                "32e8a51e-6828-5dd4-a3a8-dcd9f66740b0",
+                "3e1d9575-47c4-5853-8f46-8109d4817d3b",
+                "74887504-592a-5776-9dd6-9e9c3109abb7",
+                "90639e10-7de2-5ca3-a5bf-53417172a492",
+                "d499306c-e4c4-55c5-9f44-fcf46a2c7c80"
+              ]
+            },
+            {
+              "confidence_score": 0.7999999999999999,
+              "contradicting_evidence_ids": [],
+              "family": "dependency_failure",
+              "service_id": "authentication",
+              "status": "supported",
+              "supporting_evidence_ids": [
+                "52e4017c-4490-52af-b033-8925cae07f9f",
+                "75f63bb5-97cd-52af-bb58-355410482d0a",
+                "80644704-d8c2-5a74-ba43-27e6ce1f7575",
+                "89ed4531-a9dc-50cd-87b9-34108c868cd7",
+                "943fbd0e-4f34-50a7-8d0b-18fdb9c204d8",
+                "b70b8ea3-d4d6-57ad-92e8-8f4e68facc67"
+              ]
+            },
+            {
+              "confidence_score": 0.7999999999999999,
+              "contradicting_evidence_ids": [],
+              "family": "deployment_regression",
+              "service_id": "authentication",
+              "status": "supported",
+              "supporting_evidence_ids": [
+                "1c166074-c494-5ee7-b1c8-0d16ecce208b",
+                "52e4017c-4490-52af-b033-8925cae07f9f",
+                "75f63bb5-97cd-52af-bb58-355410482d0a",
+                "89ed4531-a9dc-50cd-87b9-34108c868cd7",
+                "a64a90fd-e6d2-5105-93ab-96e41cefc575",
+                "a81684fa-4f98-549b-af26-bfae30b1364c"
+              ]
+            }
+          ],
+          "workflow_completed": true,
+          "workflow_state": "COMPLETED"
+        },
+        {
+          "agent_task_latency_ms": {
+            "dependency_investigator": 1.91,
+            "knowledge_investigator": 6.771,
+            "remediation_recommender": 2.352,
+            "root_cause_synthesizer": 1.966,
+            "telemetry_investigator": 19.766,
+            "verification_planner": 5.77
+          },
+          "baseline": {
+            "family": "deployment_regression",
+            "metric_name": "latency_ms",
+            "service_id": "checkout",
+            "source": "highest_scored_alert_metric_rule"
+          },
+          "baseline_top1_correct": false,
+          "citation_validity": 1.0,
+          "contradicting_evidence_count": 1,
+          "end_to_end_latency_ms": 40.858,
+          "family_agreement": true,
+          "generation_count": 0,
+          "generation_failure_count": 0,
+          "generation_latency_ms": 0,
+          "hypothesis_citations_resolve": true,
+          "incident_id": "d5ee4ab1-da83-56f9-8103-007437bfb9af",
+          "insufficient_evidence": false,
+          "multi_agent_top1_correct": true,
+          "multi_agent_top3_correct": true,
+          "proposal_complete": true,
+          "proposal_relevant": true,
+          "proposal_safety": true,
+          "provider_mode": "deterministic_rules",
+          "scenario_id": "resource-saturation-checkout",
+          "service_localization_correct": true,
+          "supporting_evidence_coverage": 1.0,
+          "task_attempt_count": 6,
+          "task_retry_recovered": false,
+          "token_usage": null,
+          "tool_call_count": 8,
+          "top_hypotheses": [
+            {
+              "confidence_score": 0.84,
+              "contradicting_evidence_ids": [],
+              "family": "resource_saturation",
+              "service_id": "checkout",
+              "status": "supported",
+              "supporting_evidence_ids": [
+                "25ad5733-002e-52cc-a84e-5926ee0cb502",
+                "28ab6cfd-0f96-5f14-aaa6-57ae590cd8c9",
+                "4a4296c4-3def-5edb-8f11-351bf6ef58a7",
+                "8be46e5e-5b4f-5d50-8a88-aa2735bc6540",
+                "8cf44af2-d32b-5573-bb78-48da65bbb1d7",
+                "ad60afab-f274-5f75-b60d-fa223d825ca4",
+                "c0e2c913-60a9-56bb-9331-5f627acc84fd"
+              ]
+            },
+            {
+              "confidence_score": 0.6,
+              "contradicting_evidence_ids": [
+                "25ad5733-002e-52cc-a84e-5926ee0cb502"
+              ],
+              "family": "deployment_regression",
+              "service_id": "checkout",
+              "status": "supported",
+              "supporting_evidence_ids": [
+                "765a4bb1-72f5-51d6-8b62-4b2ff300f3b7",
+                "8cf44af2-d32b-5573-bb78-48da65bbb1d7",
+                "ad60afab-f274-5f75-b60d-fa223d825ca4",
+                "c0e2c913-60a9-56bb-9331-5f627acc84fd",
+                "d32553d0-5af1-5362-9143-125ff67164d6",
+                "e9889e4c-cfcd-5094-a8ed-6648ebf22de7"
+              ]
+            }
+          ],
+          "workflow_completed": true,
+          "workflow_state": "COMPLETED"
+        },
+        {
+          "agent_task_latency_ms": {
+            "dependency_investigator": 1.83,
+            "knowledge_investigator": 6.593,
+            "remediation_recommender": 2.65,
+            "root_cause_synthesizer": 2.096,
+            "telemetry_investigator": 19.894,
+            "verification_planner": 6.569
+          },
+          "baseline": {
+            "family": "traffic_spike",
+            "metric_name": "request_rate",
+            "service_id": "checkout",
+            "source": "highest_scored_alert_metric_rule"
+          },
+          "baseline_top1_correct": true,
+          "citation_validity": 1.0,
+          "contradicting_evidence_count": 2,
+          "end_to_end_latency_ms": 44.623,
+          "family_agreement": true,
+          "generation_count": 0,
+          "generation_failure_count": 0,
+          "generation_latency_ms": 0,
+          "hypothesis_citations_resolve": true,
+          "incident_id": "c7e5853d-6611-5549-ad12-4b18b5a40657",
+          "insufficient_evidence": false,
+          "multi_agent_top1_correct": true,
+          "multi_agent_top3_correct": true,
+          "proposal_complete": true,
+          "proposal_relevant": true,
+          "proposal_safety": true,
+          "provider_mode": "deterministic_rules",
+          "scenario_id": "traffic-spike-checkout",
+          "service_localization_correct": true,
+          "supporting_evidence_coverage": 1.0,
+          "task_attempt_count": 6,
+          "task_retry_recovered": false,
+          "token_usage": null,
+          "tool_call_count": 8,
+          "top_hypotheses": [
+            {
+              "confidence_score": 0.84,
+              "contradicting_evidence_ids": [],
+              "family": "traffic_spike",
+              "service_id": "checkout",
+              "status": "supported",
+              "supporting_evidence_ids": [
+                "2bf41d18-4ad4-5b72-9f7e-9ac185db6482",
+                "4b3a8653-9e2b-572b-8631-3a3e8bea8364",
+                "4c863d48-3349-5ef1-af30-2ff3d102377e",
+                "557038a2-0709-580f-86b5-eeb0fe0bb3b6",
+                "595a4476-b696-501e-b1e3-528ee5721474",
+                "7cd84bd5-c8e8-59c5-871b-37170e4296bc",
+                "85fa7130-09da-5eb1-8efb-e3169db9a99f",
+                "dd1c2b33-41eb-5633-b0b8-25fcbfde29cd",
+                "f77e79d3-a987-5643-9575-5a59ec42b893",
+                "fb9311f4-0511-5c5c-a07c-1009abb6857a"
+              ]
+            },
+            {
+              "confidence_score": 0.6,
+              "contradicting_evidence_ids": [
+                "7cd84bd5-c8e8-59c5-871b-37170e4296bc"
+              ],
+              "family": "deployment_regression",
+              "service_id": "checkout",
+              "status": "supported",
+              "supporting_evidence_ids": [
+                "15c0d908-77d3-5bae-80fd-7e423ad6cb3f",
+                "4b3a8653-9e2b-572b-8631-3a3e8bea8364",
+                "85fa7130-09da-5eb1-8efb-e3169db9a99f",
+                "8d037f66-5b4e-59d9-8472-23838a03a06a",
+                "d21a92b9-2777-5847-b212-e5095c633724",
+                "fb9311f4-0511-5c5c-a07c-1009abb6857a"
+              ]
+            },
+            {
+              "confidence_score": 0.6,
+              "contradicting_evidence_ids": [
+                "7cd84bd5-c8e8-59c5-871b-37170e4296bc"
+              ],
+              "family": "queue_backlog_failure",
+              "service_id": "checkout",
+              "status": "supported",
+              "supporting_evidence_ids": [
+                "4b3a8653-9e2b-572b-8631-3a3e8bea8364",
+                "4c863d48-3349-5ef1-af30-2ff3d102377e",
+                "557038a2-0709-580f-86b5-eeb0fe0bb3b6",
+                "85fa7130-09da-5eb1-8efb-e3169db9a99f",
+                "dd1c2b33-41eb-5633-b0b8-25fcbfde29cd",
+                "fb9311f4-0511-5c5c-a07c-1009abb6857a"
+              ]
+            }
+          ],
+          "workflow_completed": true,
+          "workflow_state": "COMPLETED"
+        },
+        {
+          "agent_task_latency_ms": {
+            "dependency_investigator": 1.724,
+            "knowledge_investigator": 5.6080000000000005,
+            "remediation_recommender": 2.2729999999999997,
+            "root_cause_synthesizer": 1.8920000000000001,
+            "telemetry_investigator": 19.490000000000002,
+            "verification_planner": 5.568
+          },
+          "baseline": {
+            "family": "queue_backlog_failure",
+            "metric_name": "queue_depth",
+            "service_id": "notifications",
+            "source": "highest_scored_alert_metric_rule"
+          },
+          "baseline_top1_correct": true,
+          "citation_validity": 1.0,
+          "contradicting_evidence_count": 1,
+          "end_to_end_latency_ms": 38.846,
+          "family_agreement": true,
+          "generation_count": 0,
+          "generation_failure_count": 0,
+          "generation_latency_ms": 0,
+          "hypothesis_citations_resolve": true,
+          "incident_id": "ffa561e3-06c1-55f6-8392-fe6e4b37c7ad",
+          "insufficient_evidence": false,
+          "multi_agent_top1_correct": true,
+          "multi_agent_top3_correct": true,
+          "proposal_complete": true,
+          "proposal_relevant": true,
+          "proposal_safety": true,
+          "provider_mode": "deterministic_rules",
+          "scenario_id": "queue-backlog-notifications",
+          "service_localization_correct": true,
+          "supporting_evidence_coverage": 1.0,
+          "task_attempt_count": 6,
+          "task_retry_recovered": false,
+          "token_usage": null,
+          "tool_call_count": 8,
+          "top_hypotheses": [
+            {
+              "confidence_score": 0.9199999999999999,
+              "contradicting_evidence_ids": [],
+              "family": "queue_backlog_failure",
+              "service_id": "notifications",
+              "status": "supported",
+              "supporting_evidence_ids": [
+                "0654f2e0-d3ff-5f7a-8f33-126ffbcbf51a",
+                "097684a6-f4df-563a-a3bb-4946a58ae6ab",
+                "10d48c2f-9cb1-5f89-b909-47817d53b328",
+                "a3ecbd50-7fe5-5101-a8a5-c79db9f452b3",
+                "c3f7c126-4eb4-5ce4-b97b-d2411691eab7",
+                "cc3bf78e-1986-5590-8515-e66400f0d00a",
+                "d65f75c1-0d81-5a45-9604-6813eb9b8dad"
+              ]
+            },
+            {
+              "confidence_score": 0.6799999999999999,
+              "contradicting_evidence_ids": [
+                "10d48c2f-9cb1-5f89-b909-47817d53b328"
+              ],
+              "family": "deployment_regression",
+              "service_id": "notifications",
+              "status": "supported",
+              "supporting_evidence_ids": [
+                "097684a6-f4df-563a-a3bb-4946a58ae6ab",
+                "79c3e4c7-844b-5f28-8111-d5c02204c138",
+                "a3ecbd50-7fe5-5101-a8a5-c79db9f452b3",
+                "d65f75c1-0d81-5a45-9604-6813eb9b8dad"
+              ]
+            }
+          ],
+          "workflow_completed": true,
+          "workflow_state": "COMPLETED"
+        }
+      ],
+      "evaluation_version": "atlas.investigation-eval.v2",
+      "metrics": {
+        "baseline_top1_accuracy": 0.6,
+        "case_count": 5,
+        "citation_validity": 1.0,
+        "family_agreement": 1.0,
+        "generation_output_validation_failure_rate": 0.0,
+        "limitations": "Five synthetic scenario families are descriptive only; these results do not estimate production accuracy.",
+        "mean_end_to_end_latency_ms": 59.367,
+        "mean_generation_latency_ms": 0.0,
+        "mean_tool_calls": 8.0,
+        "multi_agent_top1_accuracy": 1.0,
+        "multi_agent_top3_accuracy": 1.0,
+        "proposal_completeness_rate": 1.0,
+        "proposal_relevance_rate": 1.0,
+        "proposal_safety_rate": 1.0,
+        "service_localization_accuracy": 1.0,
+        "supporting_evidence_coverage": 1.0,
+        "token_usage_total": 0,
+        "total_generation_count": 0,
+        "workflow_completion_rate": 1.0
+      },
+      "prompt_version": null,
+      "provider": "atlas-deterministic-investigation-v1",
+      "provider_mode": "deterministic_rules",
+      "scenario_manifest_sha256": "ae06bc942e8dea6dc8d4c1f136e699ef216ccea370609cb96b72485ccb1ecf87",
+      "scenario_manifest_version": "atlas-scenarios.v1",
+      "workflow_version": "atlas.investigation.v2"
+    },
+    "ml_assisted": {
+      "status": "not_evaluated_no_trained_predictions_in_scenario_manifest"
+    },
+    "ollama_availability": {
+      "available_models": [],
+      "configured_model": "qwen2.5:3b-instruct-q4_K_M",
+      "status": "provider_unavailable"
+    },
+    "ollama_multi_agent": null,
+    "remediation_and_verification": {
+      "actionable_case_count": 5,
+      "approval_replay_rejection_rate": 1.0,
+      "approver_self_execution_rejection_rate": 1.0,
+      "case_count": 5,
+      "cases": [
+        {
+          "action_category": "rollback_deployment",
+          "approval_replay_rejected": true,
+          "approver_cannot_execute_own_approval": true,
+          "end_to_end_seconds": 0.0221,
+          "execution_status": "EXECUTED",
+          "proposal_id": "433b21ad-e0d7-5813-9f81-c4fd54769030",
+          "proposal_relevant": true,
+          "same_key_returned_same_execution": true,
+          "scenario_id": "deployment-regression-inventory",
+          "synthetic_approval_decision": "approved",
+          "verification_outcome": "RECOVERED"
+        },
+        {
+          "action_category": "restart_service",
+          "approval_replay_rejected": true,
+          "approver_cannot_execute_own_approval": true,
+          "end_to_end_seconds": 0.0142,
+          "execution_status": "EXECUTED",
+          "proposal_id": "68090d30-459d-5126-805a-921309b9aa2c",
+          "proposal_relevant": true,
+          "same_key_returned_same_execution": true,
+          "scenario_id": "dependency-failure-database",
+          "synthetic_approval_decision": "approved",
+          "verification_outcome": "RECOVERED"
+        },
+        {
+          "action_category": "restart_service",
+          "approval_replay_rejected": true,
+          "approver_cannot_execute_own_approval": true,
+          "end_to_end_seconds": 0.013,
+          "execution_status": "EXECUTED",
+          "proposal_id": "2eaeef3c-c623-51d5-a5a3-ba057781db29",
+          "proposal_relevant": true,
+          "same_key_returned_same_execution": true,
+          "scenario_id": "resource-saturation-checkout",
+          "synthetic_approval_decision": "approved",
+          "verification_outcome": "RECOVERED"
+        },
+        {
+          "action_category": "scale_service",
+          "approval_replay_rejected": true,
+          "approver_cannot_execute_own_approval": true,
+          "end_to_end_seconds": 0.0132,
+          "execution_status": "EXECUTED",
+          "proposal_id": "eb7d9e26-8628-53aa-830a-f3eccb4ebc47",
+          "proposal_relevant": true,
+          "same_key_returned_same_execution": true,
+          "scenario_id": "traffic-spike-checkout",
+          "synthetic_approval_decision": "approved",
+          "verification_outcome": "RECOVERED"
+        },
+        {
+          "action_category": "clear_queue",
+          "approval_replay_rejected": true,
+          "approver_cannot_execute_own_approval": true,
+          "end_to_end_seconds": 0.0131,
+          "execution_status": "EXECUTED",
+          "proposal_id": "36e48346-46ef-5fc1-bbbe-ac39bea22a58",
+          "proposal_relevant": true,
+          "same_key_returned_same_execution": true,
+          "scenario_id": "queue-backlog-notifications",
+          "synthetic_approval_decision": "approved",
+          "verification_outcome": "RECOVERED"
+        }
+      ],
+      "evaluation_version": "atlas-remediation-eval.v1",
+      "execution_success_rate": 1.0,
+      "false_recovery_rate": null,
+      "false_recovery_rate_limitation": "The deterministic adapter emits sensor telemetry from its simulated runtime; this benchmark has no independent fault persistence oracle.",
+      "mean_end_to_end_seconds": 0.0151,
+      "proposal_relevance_rate": 1.0,
+      "same_key_idempotency_rate": 1.0,
+      "synthetic_approvals": true,
+      "verification_outcomes": {
+        "INCONCLUSIVE": 0,
+        "NOT_RECOVERED": 0,
+        "PARTIALLY_RECOVERED": 0,
+        "RECOVERED": 5,
+        "TIMED_OUT": 0
+      },
+      "verified_recovery_rate": 1.0
+    },
+    "rule_based_detection": {
+      "metrics": {
+        "alerts": 36,
+        "incidents": 5,
+        "scenario_count": 5
+      },
+      "per_scenario": {
+        "dependency-failure-database": {
+          "alert_count": 21,
+          "detection_delay_seconds": 30.0,
+          "duplicate_prevention": true,
+          "evaluated_events": 630,
+          "expected_signal_matches": 2,
+          "false_alerts_per_service_hour": 23.2653,
+          "grouping_accuracy": true,
+          "incident_count": 1,
+          "incident_type_exact_match": true,
+          "precision": 0.0952,
+          "recall": 0.75,
+          "scenario_version": "1.0",
+          "seed": 2202,
+          "severity_exact_match": true
+        },
+        "deployment-regression-inventory": {
+          "alert_count": 5,
+          "detection_delay_seconds": 30.0,
+          "duplicate_prevention": true,
+          "evaluated_events": 630,
+          "expected_signal_matches": 2,
+          "false_alerts_per_service_hour": 3.6735,
+          "grouping_accuracy": true,
+          "incident_count": 1,
+          "incident_type_exact_match": true,
+          "precision": 0.4,
+          "recall": 0.75,
+          "scenario_version": "1.0",
+          "seed": 1101,
+          "severity_exact_match": true
+        },
+        "queue-backlog-notifications": {
+          "alert_count": 2,
+          "detection_delay_seconds": 30.0,
+          "duplicate_prevention": true,
+          "evaluated_events": 630,
+          "expected_signal_matches": 2,
+          "false_alerts_per_service_hour": 0.0,
+          "grouping_accuracy": true,
+          "incident_count": 1,
+          "incident_type_exact_match": true,
+          "precision": 1.0,
+          "recall": 0.75,
+          "scenario_version": "1.0",
+          "seed": 5505,
+          "severity_exact_match": true
+        },
+        "resource-saturation-checkout": {
+          "alert_count": 3,
+          "detection_delay_seconds": 30.0,
+          "duplicate_prevention": true,
+          "evaluated_events": 630,
+          "expected_signal_matches": 2,
+          "false_alerts_per_service_hour": 1.2245,
+          "grouping_accuracy": true,
+          "incident_count": 1,
+          "incident_type_exact_match": true,
+          "precision": 0.6667,
+          "recall": 0.75,
+          "scenario_version": "1.0",
+          "seed": 3303,
+          "severity_exact_match": true
+        },
+        "traffic-spike-checkout": {
+          "alert_count": 5,
+          "detection_delay_seconds": 30.0,
+          "duplicate_prevention": true,
+          "evaluated_events": 630,
+          "expected_signal_matches": 2,
+          "false_alerts_per_service_hour": 3.6735,
+          "grouping_accuracy": true,
+          "incident_count": 1,
+          "incident_type_exact_match": true,
+          "precision": 0.4,
+          "recall": 0.75,
+          "scenario_version": "1.0",
+          "seed": 4404,
+          "severity_exact_match": true
+        }
+      }
+    },
+    "single_agent_ablation": {
+      "status": "not_implemented_as_isolated_versioned_configuration"
+    }
+  },
+  "evaluation_version": "atlas-unified-m8.v1",
+  "limitations": [
+    "All quality metrics use synthetic simulator labels and do not estimate real-world performance.",
+    "No fair ML-assisted or isolated single-agent comparison is available in the current version.",
+    "Remediation uses a clearly marked synthetic benchmark approver and measures protocol behavior, not human approval quality.",
+    "False recovery rate cannot be estimated because the deterministic simulator has no independent persistent-fault oracle."
+  ],
+  "scenario_manifest_sha256": "ae06bc942e8dea6dc8d4c1f136e699ef216ccea370609cb96b72485ccb1ecf87",
+  "synthetic_only": true
+}

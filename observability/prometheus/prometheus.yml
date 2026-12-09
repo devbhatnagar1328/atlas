@@ -1,0 +1,25 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    project: atlas-local
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: [prometheus:9090]
+  - job_name: atlas-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: [host.docker.internal:8000]
+  - job_name: atlas-worker
+    metrics_path: /metrics
+    static_configs:
+      - targets: [host.docker.internal:8001]
+  - job_name: atlas-investigator
+    metrics_path: /metrics
+    static_configs:
+      - targets: [host.docker.internal:8002]

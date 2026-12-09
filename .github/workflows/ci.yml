@@ -1,0 +1,76 @@
+name: ATLAS CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Unit tests and static quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          python-version: "3.12"
+      - name: Install locked dependencies
+        run: uv sync --locked --extra dev
+      - name: Check lock consistency
+        run: uv lock --check
+      - name: Check known dependency advisories
+        run: uv audit --locked --no-extra knowledge
+      - name: Python compilation
+        run: uv run python -m compileall -q src tests migrations
+      - name: Migration history and offline DDL
+        run: |
+          uv run alembic history
+          uv run alembic upgrade head --sql > /tmp/atlas-schema.sql
+          test -s /tmp/atlas-schema.sql
+      - name: Ruff critical static checks
+        run: uvx --from ruff==0.14.0 ruff check src tests migrations --select E9,F63,F7,F82
+      - name: Format check for M9 tracing and observability tests
+        run: uvx --from ruff==0.14.0 ruff format --check src/atlas/telemetry.py tests/test_observability.py
+      - name: Compose configuration validation
+        run: docker compose config --quiet
+      - name: Observability YAML and Grafana JSON validation
+        run: |
+          uv run python -c 'from pathlib import Path; import yaml; [yaml.safe_load(p.read_text()) for p in Path("observability").rglob("*.yaml")]'
+          uv run python -c 'import json; from pathlib import Path; [json.loads(p.read_text()) for p in Path("observability/grafana/dashboards").glob("*.json")]'
+      - name: Unit and offline tests
+        run: uv run pytest -q
+
+  postgres-kafka-integration:
+    name: PostgreSQL and Kafka integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          python-version: "3.12"
+      - name: Install locked dependencies
+        run: uv sync --locked --extra dev
+      - name: Start core services
+        run: docker compose up -d --wait postgres kafka
+      - name: Create disposable integration database and topics
+        run: |
+          docker compose exec -T postgres psql -U atlas -d postgres -c 'CREATE DATABASE atlas_test'
+          bash scripts/init-topics.sh
+      - name: Apply migrations to integration database
+        env:
+          ATLAS_DATABASE_URL: postgresql+psycopg://atlas:atlas@127.0.0.1:5432/atlas_test
+        run: uv run alembic upgrade head
+      - name: Run live PostgreSQL and Kafka integration tests
+        env:
+          ATLAS_DATABASE_URL: postgresql+psycopg://atlas:atlas@127.0.0.1:5432/atlas_test
+          ATLAS_TEST_POSTGRES_URL: postgresql+psycopg://atlas:atlas@127.0.0.1:5432/atlas_test
+          ATLAS_TEST_KAFKA_BOOTSTRAP_SERVERS: 127.0.0.1:9092
+        run: uv run pytest -m integration -v
+      - name: Stop services and remove disposable volumes
+        if: always()
+        run: docker compose down -v
